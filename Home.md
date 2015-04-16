@@ -4,15 +4,43 @@ The rescuetime gem provides a Ruby interface to the RescueTime Analytic Data API
 
 RescueTime data is detailed and complicated. The Analytic Data API is targeted at bringing developers the prepared and pre-organized data structures already familiar through the reporting views of www.rescuetime.com.
 
+This document includes a [getting started guide](#getting-started) and [complete specs](#specs).
+
+## Getting Started
+
+In order to use access your RescueTime data, you will need an API key. If you do not already have a key, , visit the [API key management page](https://www.rescuetime.com/anapi/manage).
+
+Using the rescuetime gem is simple. Here is some example code using the rescuetime gem:
+
+```ruby
+require 'rescuetime'
+
+@client = Rescuetime::Client.new(api_key: <YOUR_API_KEY>)
+
+@client.activities          # Returns a list of activities, ordered by "rank"
+
+@client.activities.class    # => Array
+@client.activities.count    # => 41
+
+@client.activities[0].class # => Hash
+@client.activities[0]       
+# => {   
+#       :rank=>1, 
+#       :time_spent_seconds=>5307, 
+#       :number_of_people=>1, 
+#       :activity=>"github.com", 
+#       :category=>"General Software Development", 
+#       :productivity=>2
+#    }
+```
+
 ## Specs
 
 (To see specs locally, download the gem and run `rake` or `rspec spec`.)
 
 * **Rescuetime** has a version number
-
-* **Rescuetime::Activities***#activities* returns list of activities
-
 * **Rescuetime::Client** exists
 * **Rescuetime::Client***#api_key?* returns true if the api key is present
 * **Rescuetime::Client***#api_key?* returns false if the api key is not present
 * **Rescuetime::Client***#api_key=* overwrites api key
+* **Rescuetime::Client***#activities* returns list of activities
