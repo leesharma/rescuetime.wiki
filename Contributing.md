@@ -1,5 +1,3 @@
-# Contributing
-
 The contributing guide includes the following sections:
 
 * [Getting Started](#getting-started)
