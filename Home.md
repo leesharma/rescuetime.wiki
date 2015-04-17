@@ -6,7 +6,7 @@ RescueTime data is detailed and complicated. The Analytic Data API is targeted a
 
 This document includes a [getting started guide](#getting-started) and [complete specs](#specs).
 
-For more information about the development of rescuetime, please see our [development page](https://github.com/leesharma/rescuetime/wiki/Development).
+For more information about the development of rescuetime, please see our [development page](https://github.com/leesharma/rescuetime/wiki/Development). For information on how to contribute, please see our [contributing page](https://github.com/leesharma/rescuetime/wiki/Contributing).
 
 ## Getting Started
 
