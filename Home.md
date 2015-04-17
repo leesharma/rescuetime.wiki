@@ -38,9 +38,8 @@ require 'rescuetime'
 
 (To see specs locally, download the gem and run `rake` or `rspec spec`.)
 
-* **Rescuetime** has a version number
-* **Rescuetime::Client** exists
-* **Rescuetime::Client***#api_key?* returns true if the api key is present
-* **Rescuetime::Client***#api_key?* returns false if the api key is not present
-* **Rescuetime::Client***#api_key=* overwrites api key
-* **Rescuetime::Client***#activities* returns list of activities
+* Rescuetime has a version number
+* `Rescuetime::Client` exists
+* `Rescuetime::Client#api_key?` returns existence of api key
+* `Rescuetime::Client#api_key=` overwrites api key
+* `Rescuetime::Client#activities` returns list of activities
