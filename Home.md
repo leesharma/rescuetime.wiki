@@ -46,3 +46,8 @@ require 'rescuetime'
 * `Rescuetime::Client#api_key?` returns existence of api key
 * `Rescuetime::Client#api_key=` overwrites api key
 * `Rescuetime::Client#activities` returns list of activities
+  * `restrict_kind: 'overview'` restricts activity detail to overview
+  * `restrict_kind: 'category'` restricts activity detail to category
+  * `restrict_kind: 'activity'` restricts activity detail to activity
+  * `restrict_kind: 'productivity'` returns productivity report
+  * `restrict_kind: 'efficiency'` returns efficiency report (only valid with by: 'time')
