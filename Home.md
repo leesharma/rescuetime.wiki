@@ -4,7 +4,7 @@ The rescuetime gem provides a Ruby interface to the RescueTime Analytic Data API
 
 RescueTime data is detailed and complicated. The Analytic Data API is targeted at bringing developers the prepared and pre-organized data structures already familiar through the reporting views of www.rescuetime.com.
 
-For more information about the development of rescuetime, please see our [development page](https://github.com/leesharma/rescuetime/wiki/Development).
+For more information about the development of rescuetime, please see our [development page](https://github.com/leesharma/rescuetime/wiki/Development). For information on how to contribute, please see our [contributing page](https://github.com/leesharma/rescuetime/wiki/Contributing).
 
 * [Getting Started](#getting-started)
 * [Specs](#specs)
