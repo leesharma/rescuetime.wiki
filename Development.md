@@ -6,7 +6,7 @@ Here is a rough overview of how feature development will progress over the next 
 
 * ~~**v0.1.0** minimum viable functionality~~ *completed*
 * [**v0.2.0**](https://github.com/leesharma/rescuetime/issues?utf8=✓&q=+milestone%3A%22v0.2.0+(Data+Analytics+API)%22+) add full access to Analytic Data API
-* **v0.3.0** add support for OAuth2
+* **v0.3.0** add more features to Analytic Data API (group:, only:), errors, and OAuth2
 * **v0.4.0** add Daily Summary API
 * **v0.5.0** add Alerts Feed API
 * **v0.6.0** add Daily Highlights Feed API
