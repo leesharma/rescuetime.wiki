@@ -1,4 +1,4 @@
-The rescuetime app is currently on v0.1.0, which provides basic functionality. 
+The rescuetime app is currently on v0.2.0, which provides basic functionality. 
 
 ## Development Plan
 
