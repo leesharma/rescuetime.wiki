@@ -1,16 +1,28 @@
-The rescuetime app is currently on v0.2.0, which provides basic functionality. 
+The rescuetime gem is currently on v0.3.x, which provides most of the Analytic API, a new gem interface, and lazy query evaluation.
 
 ## Development Plan
 
-Here is a rough overview of how feature development will progress over the next couple months:
+Here is a rough overview of how feature development will progress:
 
-* ~~**v0.1.0** minimum viable functionality~~ *completed*
-* ~~[**v0.2.0**](https://github.com/leesharma/rescuetime/issues?utf8=✓&q=+milestone%3A%22v0.2.0+(Data+Analytics+API)%22+) add full access to Analytic Data API~~ *completed*
-* **v0.3.0** add more features to Analytic Data API (group:, only:), errors, and OAuth2
-* **v0.4.0** add Daily Summary API
-* **v0.5.0** add Alerts Feed API
-* **v0.6.0** add Daily Highlights Feed API
+* ~~**[v0.1.0]** minimum viable functionality~~ *completed*
+* ~~**[v0.2.0]** add full access to Analytic Data API~~ *completed*
+* ~~**[v0.3.0]** lazy query evaluation and method chaining~~ *completed, (minor versions: [v0.3.1], [v0.3.2], [v0.3.3])*
+* **v0.4.0** add custom report formatters
+* **v0.5.0** add more features to Analytic Data API (group:, only:), errors, and OAuth2
+* **v0.6.0** add Daily Summary API
+* **v0.7.0** add Alerts Feed API
+* **v0.8.0** add Daily Highlights Feed API
 * **v1.0.0-rc.1** add Daily Highlights Post API
+
+For details about completed items, please see [the release page][releases].
+
+[v0.1.0]:https://github.com/leesharma/rescuetime/releases/tag/v0.1.0
+[v0.2.0]:https://github.com/leesharma/rescuetime/releases/tag/v0.2.0
+[v0.3.0]:https://github.com/leesharma/rescuetime/releases/tag/v0.3.0
+[v0.3.1]:https://github.com/leesharma/rescuetime/releases/tag/v0.3.1
+[v0.3.2]:https://github.com/leesharma/rescuetime/releases/tag/v0.3.2
+[v0.3.3]:https://github.com/leesharma/rescuetime/releases/tag/v0.3.3
+[releases]:https://github.com/leesharma/rescuetime/releases
 
 ## Setup
 
