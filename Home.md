@@ -134,7 +134,7 @@ require 'rescuetime'
 
 ### Custom Report Formatters
 
-See [Adding Custom Report Formatters](Custom-Formatters.md)
+See [Adding Custom Report Formatters](Custom-Formatters)
 
 ### Defaults
 
