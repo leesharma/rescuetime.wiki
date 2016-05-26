@@ -16,7 +16,9 @@ For more information about RescueTime, visit [the RescueTime homepage](https://w
    * [Defaults](#defaults)
 
 #### Useful Links
-* [RDoc](http://www.rubydoc.info/gems/rescuetime)
+* [Gem API Documentation (RDoc)](http://www.rubydoc.info/gems/rescuetime)
+* [RescueTime key management](https://www.rescuetime.com/anapi/manage)
+* [RescueTime API Docs](https://www.rescuetime.com/apidoc#analytic-api-reference)
 
 ## Installation
 
