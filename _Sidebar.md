@@ -1,5 +1,5 @@
 ### Wiki Navigation
-* [Home](Home)
+* [Wiki Home](Home)
 * [Custom Report Formatters](Custom-Report-Formatters)
 
 ### External Links
