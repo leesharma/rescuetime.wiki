@@ -1,3 +1,7 @@
+### Wiki Navigation
+* [Home]
+* [Custom Report Formatters](Custom-Report-Formatters)
+
 ### External Links
 * [RubyDoc Gem Documentation](http://www.rubydoc.info/gems/rescuetime)
 * [RescueTime homepage](https://www.rescuetime.com)
