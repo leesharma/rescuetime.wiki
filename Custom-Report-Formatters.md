@@ -1,4 +1,4 @@
-# Adding Custom Report Formatters
+# Custom Report Formatters
 
 *Feature available in v0.4.0 and later*
 
