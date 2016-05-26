@@ -1,4 +1,4 @@
-### Wiki Navigation
+### Using rescuetime
 * [Getting Started (Home)](Home)
 * [Basic Syntax](Home#in-a-nutshell)
 * [Custom Report Formatters](Custom-Report-Formatters)
