@@ -106,5 +106,20 @@ Rescuetime.configure do |config|
 end
 ```
 
-Rails can now find any formatters ending in `_formatter.rb` in the folder `config/formatters`
-(ex. `config/formatters/xml_formatter.rb`).
+Rails can now find any formatters ending in `_formatter.rb` in the folder `config/formatters`.
+For example, for a `JSONFormatter`:
+
+```ruby
+# config/formatters/json_formatter.rb
+module Rescuetime::Formatters
+  class JSONFormatter < BaseFormatter
+    def self.name
+      'json'
+    end
+
+    def self.format(report)
+      report.to_json
+    end
+  end
+end
+```
