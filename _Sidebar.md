@@ -1,5 +1,6 @@
 ### Wiki Navigation
-* [Getting Started](Home)
+* [Getting Started (Home)](Home)
+* [Basic Syntax](Home#in-a-nutshell)
 * [Custom Report Formatters](Custom-Report-Formatters)
 
 ### External Links
