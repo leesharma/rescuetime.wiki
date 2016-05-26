@@ -6,14 +6,13 @@ with your personal or team RescueTime data. Currently, this gem only supports th
 
 For more information about RescueTime, visit [the RescueTime homepage](https://www.rescuetime.com).
 
-#### README Navigation
+#### Navigation
 
 * [Installation](#installation)
 * [Usage](#usage)
    * [Prerequisites](#prerequisites)
    * [In a Nutshell](#in-a-nutshell) (skip to here if you want to see the syntax)
-   * [Custom Report Formatters](#custom-report-formatters)
-   * [Finding Answers (Documentation)](#finding-answers-documentation)
+   * [Custom Report Formatters](Custom-Report-Formatters)
    * [Defaults](#defaults)
 
 #### Useful Links
