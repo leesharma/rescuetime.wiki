@@ -1,125 +1,149 @@
-# rescuetime
+rescuetime
+==========
 
-The rescuetime gem provides a Ruby interface to the RescueTime Analytic Data API.
+A Ruby interface to the RescueTime APIs. Rescuetime provides a simple DSL for interacting
+with your personal or team RescueTime data. Currently, this gem only supports the Data Analytics API with API key authorization.
 
-RescueTime data is detailed and complicated. The Analytic Data API is targeted at bringing developers the prepared and pre-organized data structures already familiar through the reporting views of www.rescuetime.com.
+For more information about RescueTime, visit [the RescueTime homepage](https://www.rescuetime.com).
 
-For more information about the development of rescuetime, please see our [development page](https://github.com/leesharma/rescuetime/wiki/Development). For information on how to contribute, please see our [contributing page](https://github.com/leesharma/rescuetime/wiki/Contributing).
+#### README Navigation
 
-* [Getting Started](#getting-started)
-* [Full Specs](#full-specs)
+* [Installation](#installation)
+* [Usage](#usage)
+   * [Prerequisites](#prerequisites)
+   * [In a Nutshell](#in-a-nutshell) (skip to here if you want to see the syntax)
+   * [Custom Report Formatters](#custom-report-formatters)
+   * [Finding Answers (Documentation)](#finding-answers-documentation)
+   * [Defaults](#defaults)
 
-## Getting Started
+#### Useful Links
+* [RDoc](http://www.rubydoc.info/gems/rescuetime)
 
-In order to use access your RescueTime data, you will need an API key. If you do not already have a key, , visit the [API key management page](https://www.rescuetime.com/anapi/manage).
+## Installation
 
-Using the rescuetime gem is simple. Here is some example code using the rescuetime gem:
+Add this line to your application's Gemfile:
+
+```ruby
+gem 'rescuetime'
+```
+
+And then execute:
+
+    $ bundle
+
+Or install it yourself as:
+
+    $ gem install rescuetime
+
+## Usage
+
+### Prerequisites
+
+Ensure that you are using a [supported ruby version](https://github.com/leesharma/rescuetime/wiki/Supported-Rubies) for your project.
+
+In order to use access your RescueTime data, you will need an API key. If you do not already have a key, visit the [API key management page](https://www.rescuetime.com/anapi/manage).
+
+### In a Nutshell
 
 ```ruby
 require 'rescuetime'
 
 @client = Rescuetime::Client.new(api_key: <YOUR_API_KEY>)
-
-@client.activities          # Returns a list of activities, ordered by "rank"
-
-@client.activities.class    # => Array
-@client.activities.count    # => 41
-
-@client.activities[0].class # => Hash
-@client.activities[0]       
-# => {   
-#       :rank=>1, 
-#       :time_spent_seconds=>5307, 
-#       :number_of_people=>1, 
-#       :activity=>"github.com", 
-#       :category=>"General Software Development", 
-#       :productivity=>2
-#    }
-```
-
-## Full Specs
-
-(To see rspec specs locally, download the gem and run `rake` or `rspec spec`.)
-
-```ruby
-# Basics
-@client = Rescuetime::Client.new
-
-@client.api_key?            #=> false
-@client.valid_credentials?  #=> false
-@client.activities          #=> Rescuetime::MissingCredentials
-
-@client.api_key='invalid'
 @client.api_key?            #=> true
-@client.valid_credentials?  #=> false
-@client.activities          #=> Rescuetime::InvalidCredentials
-
-@client.api_key= VALID_KEY
 @client.valid_credentials?  #=> true
 
+# Rescuetime uses lazy evaluation, so until you either manipulate the collection
+# or explicitly call for it (with #all), it will remain in the Rescuetime::Collection
+# format.
+@client.overview.class      #=> Rescuetime::Collection
+@client.overview.all.class  #=> Array
+@client.overview.map {...}  #=> Array
+
+@client.overview      # Returns an overview report, defaulting to "rank" order
+@client.categories    # Returns a catigorical report, defaulting to "rank" order
+@client.activities    # Returns a list of activities, defaulting to "rank" order
+@client.productivity  # Returns a productivity report, defaulting to "rank" order
+@client.efficiency    # Returns an efficiency report, defaulting to "time order"
+
+##
+# Date Range (:date, :frome, :to)
+# -------------------------------
+# Defaults:
+#   If nothing is provided, defaults to current day (since 00:00)
+#   If :from is provided, defaults :to to current day
+#
+# Valid date formats:
+#   - "YYYY-MM-DD"    - "MM-DD-YYYY"    - "DD/MM"
+#   - Object#strftime
+@client.overview                      # Fetches results from today
+@client.overview.date('2014-12-31')   # Fetches results from Dec 31, 2014.
+@client.overview.from('2015-01-01').to('2015-02-01')
+@client.overview.from('2015-04-01')
 
 
+##
+# Report Order (:order_by)
+# ------------------------
+# Defaults:
+#   Efficiency defaults to chronological order; everything else defaults to "rank" order
+#
+# You can order_by:
+#   :rank, :time, or :member (note: efficiency can't be sorted by :rank)
+#
+# When ordering by time, default interval is 1 hour.
+# Options include:
+#   :minute (5-minute chunks), :hour, :day, :week, :month
+@client.efficiency    # Defaults to :time
+@client.productivity  # Defaults to :rank
 
-# #productivity_levels
-@client.productivity_levels     #=> Hash
-@client.productivity_levels[-2] #=> 'Very Unproductive'
-@client.productivity_levels[0]  #=> 'Neutral'
+@client.productivity.order_by(:rank)
+@client.productivity.order_by(:time)
+@client.productivity.order_by(:member)
 
+@client.productivity.order_by(:time)  # Defaults to :hour
+@client.productivity.order_by(:time, interval: :minute)
+@client.productivity.order_by(:time, interval: :hour)
+@client.productivity.order_by(:time, interval: :day)
+@client.productivity.order_by(:time, interval: :week)
+@client.productivity.order_by(:time, interval: :month)
 
+##
+# Name Restrictions (:where)
+# --------------------------
+# Fetches results where name is an exact match
+# The following reports can be limited by name:
+#   :activities, :categories, :overview
+#
+# For activities, you can also limit by specific document title
+#   (ex. document 'rails/rails' for activity 'github.com')
+#   Try the query sans document for a list of valid options
+#
+# Names must be exact matches.
+@client.activities.where(name: 'github.com')
+@client.categories.where(name: 'Intelligence')
+@client.overview.where(name: 'Utilities')
+@client.activities.where(name: 'github.com', document: 'vcr/vcr')
 
+##
+# Formatting options (:csv, :array)
+# ---------------------------------
+@client.efficiency                  # Default return type is Array<Hash>
+@client.efficiency.format(:cvs)     # Returns a CSV
+@client.efficiency.format(:array)   # Returns Array<Hash>
+```
 
-# #activities
-@client.activities          #=> Array<Hash>
-@client.activities.first    #=> Hash
+### Custom Report Formatters
 
-#   :by (report order/perspective)
-@client.activities(by: 'rank')    # returns ranked report by time spent per activity/category
-@client.activities(by: 'time')    # returns chronological report
-@client.activities(by: 'member')  # returns report grouped by member
+See [Adding Custom Report Formatters](CustomFormatters.md)
 
-#   :detail (detail level of report)
-@client.activities(detail: 'overview')    # returns report at the 'overview' level (ie. Entertainment)
-@client.activities(detail: 'category')    # returns report at the 'category' level (ie. News and Opionion)
-@client.activities(detail: 'activity')    # returns report at the 'activity' level (ie. reddit.com)
-                                          # note: 'productivity' and 'efficiency' are options as well, but
-                                          #       #productivity and #efficiency are the preferred way to 
-                                          #       get that information.
+### Defaults
 
-#   :date, :from, and :to (date range of report)
-@client.activities(date: '2015-04-02')    # returns report for selected date
-@client.activities(from: '2015-04-18')    # returns report between selected and current date
-@client.activities(from: Time.new(2015,04,19))            # time objects work too
-@client.activities(from: '2015-04-02', to: '2015-04-02')  # returns report between start and end date
+The `Rescuetime::Client#activities` action has the following defaults:
 
-#   :interval (time interval of the report)
-@client.activities(by: 'time', interval: 'minute')        # returns report in 5-minute intervals
-@client.activities(by: 'time', interval: 'hour')          # returns report in 1-hour intervals
-@client.activities(by: 'time', interval: 'day')           # returns report in 1-day intervals
-@client.activities(by: 'time', interval: 'week')          # returns report in 1-week intervals
-@client.activities(by: 'time', interval: 'month')         # returns report in 1-month intervals
+```ruby
 
-#   :format (output format)
-@client.activities                  #=> Array<Hash>
-@client.activities(format: 'csv')   #=> CSV
+{ order_by:         'rank'
+  interval:         'hour'
+  date:             <TODAY> }
 
-
-
-
-# #productivity
-@client.productivity(...)                 # productivity takes the same options as #activities except :detail
-                                          # returns a productivity report with the given options
-
-
-
-# #efficiency
-@client.efficiency(...)                   # efficiency takes the same options as #activities except :detail
-                                          # returns an efficiency report with the given options
-
-
-
-# All of this can be used together
-@client.efficiency( from: '2015-03-20',     # returns weekly efficiency report between March 20th and 
-                    to: '2015-04-20' ,      #   April 20th of 2015 by member in csv format
-                    interval: 'week', 
-                    format: 'csv' )
 ```
