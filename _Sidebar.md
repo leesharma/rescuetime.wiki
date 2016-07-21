@@ -3,7 +3,7 @@
 * [Basic Syntax](Home#in-a-nutshell)
 * [Custom Report Formatters](Custom-Report-Formatters)
 
-## Development
+### Development
 * [Development Map](Development)
 * [Contributing](https://github.com/leesharma/rescuetime/blob/master/CONTRIBUTING.md)
 
