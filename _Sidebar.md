@@ -3,6 +3,10 @@
 * [Basic Syntax](Home#in-a-nutshell)
 * [Custom Report Formatters](Custom-Report-Formatters)
 
+## Development
+* [Development Map](Development)
+* [Contributing](https://github.com/leesharma/rescuetime/blob/master/CONTRIBUTING.md)
+
 ### External Links
 * [RubyDoc Gem Documentation](http://www.rubydoc.info/gems/rescuetime)
 * [RescueTime homepage](https://www.rescuetime.com)
