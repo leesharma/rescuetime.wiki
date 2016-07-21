@@ -1,4 +1,4 @@
-The rescuetime gem is currently on v0.3.x, which provides most of the Analytic API, a new gem interface, and lazy query evaluation.
+The rescuetime gem is currently on v0.4.x, which provides most of the Analytic API, a new gem interface, and lazy query evaluation.
 
 ## Development Plan
 
