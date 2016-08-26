@@ -8,11 +8,11 @@ Here is a rough overview of how feature development will progress:
 * ~~**[v0.2.0]** add full access to Analytic Data API~~ *completed*
 * ~~**[v0.3.0]** lazy query evaluation and method chaining~~ *completed, (minor versions: [v0.3.1], [v0.3.2], [v0.3.3])*
 * ~~**[v0.4.0]** add custom report formatters~~ *completed*
-* **v0.5.0** add more features to Analytic Data API (group:, only:) and errors
-* **v0.6.0** add Daily Summary API
-* **v0.7.0** add Alerts Feed API
-* **v0.8.0** add Daily Highlights Feed API
-* **v1.0.0-rc.1** add Daily Highlights Post API
+* **v1.1.0** add more features to Analytic Data API (group:, only:) and errors
+* **v1.2.0** add Daily Summary API
+* **v1.3.0** add Alerts Feed API
+* **v1.4.0** add Daily Highlights Feed API
+* **v1.5.0** add Daily Highlights Post API
 
 * **Future Goals** add OAuth2 support
 
