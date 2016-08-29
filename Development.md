@@ -4,6 +4,10 @@ The rescuetime gem is currently on v1.0.x, which provides most of the Analytic A
 
 Here is a rough overview of how feature development will progress:
 
+*note: this is essentially a duplicate of the [Contributing/TODOs] section of the README*
+
+[Contributing/TODOs]: https://github.com/leesharma/rescuetime#todos
+
 * ~~**[v0.1.0]** minimum viable functionality~~ *completed*
 * ~~**[v0.2.0]** add full access to Analytic Data API~~ *completed*
 * ~~**[v0.3.0]** lazy query evaluation and method chaining~~ *completed, (minor versions: [v0.3.1], [v0.3.2], [v0.3.3])*
